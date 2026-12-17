@@ -1,0 +1,24 @@
+resources:
+  pipelines:
+    ingest_odata_customers:
+      name: ingest-odata-customers
+      catalog: workspace
+      channel: PREVIEW
+      ingestion_definition:
+        connection_name: azure-sql
+        objects:
+          - table:
+              destination_catalog: workspace
+              destination_schema: onay_test
+              source_catalog: Odata
+              source_schema: dbo
+              source_table: customers
+              table_configuration:
+                primary_keys:
+                  - id
+                query_based_connector_config:
+                  cursor_columns:
+                    - UpdatedAt
+                scd_type: SCD_TYPE_2
+        source_type: SQLSERVER
+      schema: onay_test
